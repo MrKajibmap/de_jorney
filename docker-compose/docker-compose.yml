@@ -1,0 +1,27 @@
+services:
+  source_crm:
+    image: postgres:latest
+    container_name: source_crm
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: source_crm
+    ports:
+      - "5440:5432"
+    volumes:
+      - source_crm:/var/lib/postgresql/data
+
+  dwh:
+    image: postgres:latest
+    container_name: dwh
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: dwh
+    ports:
+      - "5450:5432"
+    volumes:
+      - dwh:/var/lib/postgresql/data
+volumes:
+  source_crm:
+  dwh:
